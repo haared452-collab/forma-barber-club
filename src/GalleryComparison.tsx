@@ -4,7 +4,7 @@ import './gallery-comparison.css'
 type Variant = 'classic' | 'editorial' | 'slider'
 const galleryAsset = import.meta.env.BASE_URL + 'gallery/'
 const variants: Variant[] = ['classic', 'editorial', 'slider']
-export const galleryVariant = variants.find(v => window.location.pathname.replace(/\/$/, '') === '/gallery-' + v)
+export const galleryVariant = variants.find(v => window.location.pathname.slice(import.meta.env.BASE_URL.length - 1).replace(/\/$/, '') === '/gallery-' + v)
 
 const collection = [
   ['crop', 'Textured Crop', 'Короткая текстурная чёлка и плотная макушка'],
