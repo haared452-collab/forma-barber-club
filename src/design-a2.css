@@ -1,0 +1,139 @@
+/* The rings belong to the page margins. The photographs keep their original crop and scale. */
+[data-refinement="a2"] #works {
+  --orbit: rgb(196 157 108 / 32%);
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding-inline: max(4%, calc((100% - 1560px) / 2));
+}
+[data-refinement="a2"] #works::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(circle at 100% 22%, transparent 0 20vw, var(--orbit) calc(20vw + 1px), transparent calc(20vw + 2px) 23vw, var(--orbit) calc(23vw + 1px), transparent calc(23vw + 2px)),
+    radial-gradient(circle at 0% 76%, transparent 0 23vw, var(--orbit) calc(23vw + 1px), transparent calc(23vw + 2px) 28vw, var(--orbit) calc(28vw + 1px), transparent calc(28vw + 2px)),
+    radial-gradient(ellipse at 0% 76%, #62483465, transparent 45%);
+  mask-image: linear-gradient(to right, #000, #0006 14%, transparent 35% 65%, #0006 86%, #000),
+    linear-gradient(to bottom, transparent, #000 12% 89%, transparent);
+  mask-composite: intersect;
+}
+[data-refinement="a2"] #works h2 {
+  font-size: clamp(46px, 4.8vw, 72px);
+  line-height: 1.05;
+}
+@media (min-width: 681px) {
+  [data-refinement="a2"] .club-story h2 {font-size: clamp(62px, 6.9vw, 104px)}
+  [data-refinement="a2"] .club-story .story-arcs {
+    height: clamp(72px, 7vw, 110px);
+    overflow: visible;
+    background: none;
+    border-bottom: 0;
+  }
+  [data-refinement="a2"] .story-arcs::before,
+  [data-refinement="a2"] .story-arcs::after {
+    inset: auto 8% 0 auto;
+    height: 100%; width: auto; aspect-ratio: 2;
+    border-radius: 999px 999px 0 0; border-bottom: 0;
+  }
+  [data-refinement="a2"] .story-arcs::after {
+    right: calc(8% + clamp(18px, 1.75vw, 27.5px));
+    height: 75%;
+  }
+  [data-refinement="a2"] .price-heading h2 {font-size: clamp(55px, 5.6vw, 84px)}
+  [data-refinement="a2"] #contacts .closing h2 {font-size: clamp(46px, 5vw, 80px)}
+}
+[data-refinement="a2"] .visit-steps {
+  --visit-ring: rgb(208 174 126 / 24%);
+  background:
+    radial-gradient(circle at 93% -120px, transparent 0 188px, var(--visit-ring) 189px, transparent 191px 216px, var(--visit-ring) 217px, transparent 219px),
+    radial-gradient(circle at 76% -160px, transparent 0 221px, var(--visit-ring) 222px, transparent 224px),
+    radial-gradient(ellipse at 100% 0%, #58412f, transparent 68%), #2b231e;
+}
+[data-refinement="a2"] .visit-steps ol {border-top: 1px solid #a48257}
+[data-refinement="a2"] .visit-steps li {border: 0}
+[data-refinement="a2"] .visit-steps li::marker {
+  font: italic clamp(36px, 3.7vw, 62px)/1.1 Georgia, serif; color: #dec099;
+}
+[data-refinement="a2"] .visit-steps h3 {margin-top: 12px}
+[data-refinement="a2"] .questions {
+  background: radial-gradient(ellipse at 8% 95%, #c8a57944, transparent 55%), #ebddc9;
+  border-block: 1px solid #b99c78;
+}
+[data-refinement="a2"] .question-layout h2::after {
+  width: min(90%, 320px); aspect-ratio: 2.8;
+  border-radius: 0; border: 0; border-bottom: 1px solid #ad9270;
+  background:
+    radial-gradient(circle at 36% 100%, transparent 0 34%, #b09470 calc(34% + 1px), transparent calc(34% + 2px) 45%, #b09470 calc(45% + 1px), transparent calc(45% + 2px)),
+    radial-gradient(circle at 80% 120%, transparent 0 38%, #c2a987 calc(38% + 1px), transparent calc(38% + 2px));
+}
+@media (max-width: 680px) {
+  [data-refinement="a2"] .club-story .story-arcs {
+    width: min(100%, 68px); height: auto; aspect-ratio: 1;
+    align-self: start; border: 0; background: none;
+  }
+  [data-refinement="a2"] .story-arcs::before,
+  [data-refinement="a2"] .story-arcs::after {
+    inset: 2px; width: auto; aspect-ratio: auto;
+  }
+  [data-refinement="a2"] .story-arcs::after {inset: 18%}
+  [data-refinement="a2"] #works::before {
+    mask-image: linear-gradient(90deg,#000,transparent 24% 76%,#000);
+    mask-composite: add;
+  }
+  [data-refinement="a2"] .visit-steps ol {border: 0; border-left: 1px solid #a48257; padding-left: 18px}
+  [data-refinement="a2"] .visit-steps {
+    background:
+      radial-gradient(circle at 90% -74px,transparent 83px,var(--visit-ring) 84px,transparent 86px 94px,var(--visit-ring) 95px,transparent 97px),
+      radial-gradient(ellipse at 100% 0%,#58412f,transparent 68%), #2b231e;
+  }
+  [data-refinement="a2"] .visit-steps li {padding-top: 0}
+  [data-refinement="a2"] .visit-steps li::before {inset: 16px auto auto -21px}
+  [data-refinement="a2"] .visit-steps h3 {margin-top: 4px}
+  [data-refinement="a2"] .question-layout h2 {
+    display: flex; align-items: end; gap: 8px;
+    font-size: clamp(32px, 8.7vw, 48px);
+  }
+  [data-refinement="a2"] .question-layout h2::after {
+    display: block; flex: 0 0 48px; align-self: center;
+    width: 48px; height: 28px; margin: 0; border: 0;
+    background:
+      radial-gradient(circle at 15px center, transparent 11px, #a78b66 12px, transparent 13px),
+      radial-gradient(circle at 33px center, transparent 11px, #b39875 12px, transparent 13px);
+  }
+}
+
+/* Mobile A2: keep the ornament in the index band so copy reads edge to edge. */
+@media (max-width: 767px) {
+  [data-refinement="a2"] .club-story {
+    grid-template-columns: minmax(0, 1fr) clamp(44px, 12vw, 64px);
+    grid-template-areas: "index arcs" "title title" "note note";
+    gap: clamp(16px, 4vw, 24px) 10px;
+  }
+  [data-refinement="a2"] .story-index {align-self: center}
+  [data-refinement="a2"] .club-story .story-arcs {
+    align-self: center;
+    width: 100%; height: auto; aspect-ratio: 1;
+    margin: 0; background: none; border: 0; pointer-events: none;
+  }
+  [data-refinement="a2"] .club-story .story-arcs::before,
+  [data-refinement="a2"] .club-story .story-arcs::after {
+    inset: 2px; width: auto; height: auto; aspect-ratio: auto;
+    border: 1px solid #9e8060; border-radius: 50%;
+  }
+  [data-refinement="a2"] .club-story .story-arcs::after {inset: 18%; border-color: #705b46}
+  [data-refinement="a2"] .club-story .story-note {
+    max-width: 60ch; padding: 0; border: 0;
+  }
+
+  [data-refinement="a2"] .brand {min-height: 44px}
+  [data-refinement="a2"] header {top: env(safe-area-inset-top, 0px)}
+  :root {scroll-padding-top: calc(var(--bar-height) + 2 * var(--bar-gap) + env(safe-area-inset-top, 0px))}
+  .collection-view[open] {
+    height: 100dvh;
+    padding-top: calc(60px + env(safe-area-inset-top, 0px));
+    padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
+  }
+  .collection-view .collection-close {
+    top: calc(8px + env(safe-area-inset-top, 0px));
+    right: max(12px, env(safe-area-inset-right));
+  }
+}

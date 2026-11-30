@@ -1,0 +1,86 @@
+/* A — ruled spreads and warm, directional light. */
+[data-edition="a"] .club-story {column-gap: clamp(24px,4vw,64px)}
+[data-edition="a"] .story-note {
+  align-self: start; border-inline-start: 2px solid #a48258;
+  padding-left: clamp(14px,2vw,30px); font-size: clamp(17px,1.65vw,26px);
+  color: #efdfca; line-height: 1.43;
+}
+[data-edition="a"] .story-arcs {background: radial-gradient(ellipse at 100% 100%, #403227, transparent 75%)}
+[data-edition="a"] .price-sheet {
+  background: radial-gradient(ellipse at 4% 0%, #cfb492, transparent 62%), #efe3cf;
+}
+[data-edition="a"] .price-heading {border-bottom: 3px double #967952}
+[data-edition="a"] .price-heading h2 {font-size: clamp(55px,7vw,110px)}
+[data-edition="a"] .price-line dd:last-child {color: #694a2f}
+[data-edition="a"] .price-line {border-color: #ad9374}
+[data-edition="a"] .question-layout {align-items: start; column-gap: clamp(26px,6vw,100px)}
+[data-edition="a"] .question-layout h2 {font-size: clamp(38px,4.5vw,72px)}
+[data-edition="a"] .question-layout h2::after {
+  content: ''; display: block; width: min(80%,210px); aspect-ratio: 2;
+  margin-top: 24px; border-radius: 200px 200px 0 0; border: 1px solid #aa8c67;
+  background: radial-gradient(circle at 50% 100%,transparent 48%,#aa8c67 49%,transparent 50%);
+}
+.design-bold[data-edition="a"] footer#contacts, [data-edition="a"] footer#contacts {
+  background:
+    radial-gradient(circle at 7% 115%, transparent 0 170px,#d1ac793d 171px,transparent 173px 203px,#d1ac793d 204px,transparent 206px),
+    radial-gradient(ellipse at 10% 82%,#614732,transparent 72%), #2c231c;
+}
+[data-edition="a"] #contacts .closing h2 {font-size: clamp(46px,6.1vw,98px)}
+[data-edition="a"] .closing-links {padding: clamp(16px,2.8vw,44px); border: 1px solid #977958; border-radius: 16px; background: #2a211b96}
+[data-edition="a"] .closing-links .chats {gap: 6px}
+[data-edition="a"] .closing-links .chats > * {padding-inline: 12px; border: 1px solid #a48a67; border-radius: 24px; text-decoration: none}
+[data-edition="a"] .closing-links .chats > :hover {background: #4b392c}
+
+/* B — asymmetric inset page, dark menu and a light colophon. */
+[data-edition="b"] .club-story {
+  color: #30241d; background: #dfc9ad;
+  padding: clamp(22px,4.2vw,70px); margin-block: clamp(32px,4.5vw,74px);
+  grid-template-columns: minmax(0,1fr) minmax(0,1.8fr);
+  grid-template-areas: "index title" "arcs title" "note title";
+  gap: 18px clamp(28px,5vw,84px);
+}
+[data-edition="b"] .story-index, [data-edition="b"] .story-note {color: #493629}
+[data-edition="b"] .story-arcs {height: clamp(48px,6vw,96px); border-color: #9e8060}
+[data-edition="b"] .club-story h2 {font-size: clamp(56px,7.6vw,124px)}
+[data-edition="b"] .club-story h2 em {color: #714c32}
+[data-edition="b"] .price-sheet {background: #332920; color: #ebdac3}
+[data-edition="b"] .price-inner {display: grid; grid-template-columns: minmax(0,.68fr) minmax(0,1.5fr); gap: var(--spread-gap)}
+[data-edition="b"] .price-heading {display: block; align-self: start; padding: 16px 0 0; border: 0; border-top: 2px solid #b3946d}
+[data-edition="b"] .price-heading h2 {font-size: clamp(52px,6vw,96px)}
+[data-edition="b"] .price-heading p {color: #d2bba0; margin-top: 14px}
+[data-edition="b"] .price-line {grid-template-columns: 1fr auto; gap: 6px 14px; border-color: #806c56}
+[data-edition="b"] .price-line:first-child {padding-top: 12px}
+[data-edition="b"] .service-note {grid-column: 1; color: #d5c3af}
+[data-edition="b"] .price-line dd:last-child {grid-area: 1 / 2; color: #ead0aa}
+[data-edition="b"] .questions {background: #ddc8ad}
+[data-edition="b"] .question-layout {display: block; max-width: 880px}
+[data-edition="b"] .question-layout h2 {text-align: center; margin-bottom: clamp(20px,3vw,46px); font: italic clamp(38px,5.8vw,86px)/1.05 Georgia, serif}
+[data-edition="b"] .question-list {border: 1px solid #b19778; border-radius: 14px; padding: 8px clamp(16px,3vw,48px) 20px; background: #f1e5d4}
+[data-edition="b"] .question-list details:first-child {border-top: 0}
+[data-edition="b"] footer#contacts {
+  background: radial-gradient(circle at 95% 80%,transparent 0 186px,#91745355 187px,transparent 189px 225px,#91745355 226px,transparent 228px), #e9dac5;
+  color: #30261e; border-top: 1px solid #ab9070;
+}
+[data-edition="b"] .closing {grid-template-columns: 1.2fr 1fr; align-items: end}
+[data-edition="b"] .closing > div:first-child {order: 2}
+[data-edition="b"] #contacts .closing h2 {font-size: clamp(36px,4vw,64px)}
+[data-edition="b"] #contacts .closing h2 + p {color: #614b37}
+[data-edition="b"] .closing-links {border: 0; padding: 0}
+[data-edition="b"] .closing-links .phone {font-size: clamp(34px,5vw,80px)}
+[data-edition="b"] .closing-links .chats > :hover {color: #714c32;text-decoration-color: currentColor}
+[data-edition="b"] .foot {border-color: #b39a7b}
+@media (max-width: 680px) {
+  [data-edition="a"] .question-layout h2::after {display: none}
+  [data-edition="a"] .question-layout h2 {padding-bottom: 12px; border-bottom: 3px double #ae9474}
+  [data-edition="a"] .story-note {padding-left: 0; border: 0}
+  [data-edition="a"] .closing {gap: 18px}
+  [data-edition="b"] .club-story {
+    grid-template-columns: minmax(0,1fr) 64px;
+    grid-template-areas: "index arcs" "title title" "note note"; align-items: center;
+  }
+  [data-edition="b"] .club-story h2 {font-size: clamp(42px,12vw,70px)}
+  [data-edition="b"] .price-inner, [data-edition="b"] .closing {grid-template-columns: minmax(0,1fr)}
+  [data-edition="b"] .price-heading {display: flex; align-items: end}
+  [data-edition="b"] .price-heading p {margin: 0}
+  [data-edition="b"] .closing > div:first-child {order: 0}
+}

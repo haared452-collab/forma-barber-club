@@ -1,0 +1,62 @@
+.jewelry-booking {
+  position: relative;
+  background: #28211d;
+  color: #f4e5d0;
+  border-color: #8f704f;
+}
+
+.jewelry-booking:hover {background: #342920; border-color: #a68964}
+.jewelry-booking:active {background: #201c19; border-color: #c7a477}
+.jewelry-booking:focus-visible {outline: 2px solid #201c19; outline-offset: 3px}
+.jewelry-border {
+  position: absolute;
+  inset: -.5px;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.spark {
+  --phase: calc(1 + var(--orbit-start, 0) - var(--trail-lag, 0));
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: var(--spark-size, 8px);
+  height: var(--spark-size, 8px);
+  offset-path: inset(0 round 24px);
+  offset-rotate: 0deg;
+  animation: jewelry-orbit var(--cycle, 6s) linear infinite;
+  animation-delay: calc(-1 * var(--cycle, 6s) * var(--phase, 0));
+  filter: drop-shadow(0 0 var(--spark-glow, 3px) #c7a477);
+  opacity: var(--spark-peak, 1);
+}
+
+.spark::before, .spark::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #fff1d9;
+  clip-path: polygon(50% 0, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0 50%, 36% 36%);
+}
+
+.spark::after {inset: 33%; border-radius: 50%; clip-path: none}
+.opposite-star {--orbit-start: .5}
+.spark.tail {width: 3px; height: 3px}
+.spark.tail::before {border-radius: 50%; clip-path: none; background: #c7a477}
+.spark.tail::after {content: none}
+.spark.near {--trail-lag: .01; opacity: calc(var(--spark-peak, 1) * .75)}
+.spark.far {--trail-lag: .02; opacity: calc(var(--spark-peak, 1) * .38)}
+
+@keyframes jewelry-orbit {
+  from {offset-distance: 0%}
+  to {offset-distance: 100%}
+}
+
+.hero-booking[data-star-tone] {position: relative}
+[data-star-tone="cream"] {--star-color: #fff1d9}
+[data-star-tone="gold"] {--star-color: #c7a477}
+[data-star-tone] .spark {filter: drop-shadow(0 0 3px var(--star-color))}
+[data-star-tone] .spark::before, [data-star-tone] .spark::after {background: var(--star-color)}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-star-tone] .spark {animation: none; offset-distance: calc(14% + 100% * var(--phase, 0))}
+  [data-star-tone] .tail {display: none}
+}

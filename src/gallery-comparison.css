@@ -1,0 +1,69 @@
+.collection {--gutter: clamp(12px, 2vw, 32px)}
+.collection-note {margin: 12px 0 clamp(24px, 3vw, 44px); font-size: .875rem; color: #cbbba5}
+.collection-track {display: grid; gap: var(--gutter); align-items: start}
+.collection-track figure {min-width: 0}
+.collection-classic .collection-track {grid-template-columns: repeat(3,minmax(0,1fr))}
+.collection-photo {
+  display: block; position: relative; width: 100%; overflow: hidden;
+  padding: 0; border: 0; background: #302822; aspect-ratio: 4/5; cursor: zoom-in;
+}
+.collection-photo img {display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 32%}
+.collection-expand, .collection-controls button, .collection-view button {
+  display: grid; place-items: center; width: 44px; height: 44px;
+  border-radius: 50%; border: 1px solid #a88e71; color: #f7ebdc; background: #28211d;
+}
+.collection-expand {position: absolute; right: 12px; bottom: 12px}
+.collection-expand svg {width: 19px}
+.collection figcaption {padding: 12px 0 6px; font-size: clamp(16px,1.65vw,26px); letter-spacing: -.03em}
+.collection-classic figcaption {border-bottom: 1px solid #65513f}
+.collection-editorial .collection-track {
+  width: min(85%, 1004px); margin-inline: auto; grid-template-columns: repeat(3,minmax(0,1fr));
+  grid-template-areas: "a a b" "a a c" "d f f" "e f f";
+}
+.collection-editorial .collection-photo {border-radius: 14px}
+.collection-editorial .collection-photo img {object-position: center top}
+.collection-editorial figure:nth-child(1) {grid-area: a}
+.collection-editorial figure:nth-child(2) {grid-area: b}
+.collection-editorial figure:nth-child(3) {grid-area: c}
+.collection-editorial figure:nth-child(4) {grid-area: d}
+.collection-editorial figure:nth-child(5) {grid-area: e}
+.collection-editorial figure:nth-child(6) {grid-area: f}
+.collection-editorial figure:is(:first-child,:last-child) {height: 100%; display: flex; flex-direction: column}
+.collection-editorial figure:is(:first-child,:last-child) .collection-photo {flex: 1; min-height: 0}
+.collection-editorial figure:is(:first-child,:last-child) figcaption {font: italic clamp(25px,3.7vw,60px)/1.15 Georgia,serif}
+.collection-slider .collection-track {
+  display: flex; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; user-select: none;
+}
+.collection-slider .collection-track::-webkit-scrollbar {display: none}
+.collection-slider figure {flex: 0 0 min(44%, 500px)}
+.collection-slider .collection-photo {cursor: grab}
+.collection-slider .collection-photo:active {cursor: grabbing}
+.collection-controls, .collection-toolbar {display: flex; align-items: center; gap: 12px}
+.collection-controls {margin-top: 16px}
+.collection-controls button:disabled {opacity: .45; cursor: default}
+.collection-progress {position: relative; flex: 1; height: 1px; background: #695541}
+.collection-progress i {position: absolute; width: 20%; height: 2px; background: #d7b68d}
+.collection-view {
+  position: fixed; inset: 0; margin: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  padding: 60px 16px max(16px,env(safe-area-inset-bottom)); border: 0; background: #171411; color: #e9dac5;
+}
+.collection-view[open] {display: grid; grid-template-rows: minmax(0,1fr) auto; gap: 16px}
+.collection-view img {width: 100%; height: 100%; object-fit: contain; touch-action: pan-y}
+.collection-close {position: absolute; right: 12px; top: 8px; font-size: 25px}
+.collection-toolbar {justify-content: center}
+.collection-toolbar p {min-width: min(48vw,230px); text-align: center}
+.collection-toolbar small {display: block; color: #c7a477}
+html:has(.collection-view[open]) {overflow: hidden}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .collection-photo img {transition: transform .25s ease}
+  .collection-photo:hover img {transform: scale(1.015)}
+}
+@media (max-width:680px) {
+  .collection-classic .collection-track {grid-template-columns: repeat(2,minmax(0,1fr))}
+  .collection-editorial .collection-track {width: 100%; grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-areas: "a a" "b c" "d e" "f f"}
+  .collection-editorial figure:is(:first-child,:last-child) {width: 85%}
+  .collection-editorial figure:last-child {justify-self: end}
+  .collection-editorial figure:is(:first-child,:last-child) .collection-photo {flex: auto; aspect-ratio: 1}
+  .collection-slider figure {flex-basis: 81%}
+  .collection-expand {width: 32px; height: 32px; right: 6px; bottom: 6px}
+}

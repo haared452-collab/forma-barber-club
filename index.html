@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#201C19">
+  <meta name="description" content="FORMA Barber Club. Мужские стрижки и оформление бороды. Демонстрационный прайс, работы и контакты клуба.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="FORMA Barber Club — мужские стрижки и уход за бородой">
+  <meta property="og:description" content="Мужские стрижки, оформление бороды и знакомство с концепцией клуба FORMA.">
+  <link rel="icon" href="/forma.svg">
+  <title>FORMA Barber Club — мужские стрижки и уход за бородой</title>
+  <script>
+    // Reset before React renders any section that the browser could scroll to.
+    if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+      history.scrollRestoration = 'manual'
+      if (location.hash) {
+        const url = new URL(location.href)
+        url.hash = ''
+        history.replaceState(history.state, '', url)
+      }
+      window.addEventListener('pagehide', () => { history.scrollRestoration = 'auto' }, { once: true })
+    }
+  </script>
+</head>
+<body style="margin:0">
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
+

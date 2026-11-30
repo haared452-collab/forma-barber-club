@@ -1,0 +1,269 @@
+.design-preview {
+  --fine-line: rgb(112 77 47 / 29%);
+  --gold-line: rgb(176 138 96 / 54%);
+}
+
+.design-preview .poster {
+  background:
+    radial-gradient(ellipse at 77% 40%, rgb(255 243 222 / 82%), transparent 48%),
+    linear-gradient(122deg, #e6d4bc, #d5bea2 77%, #c2a484);
+}
+
+.design-preview .poster::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -11%;
+  width: 68%;
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  border: 1px solid var(--fine-line);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 18px rgb(223 197 166 / 24%),
+    0 0 0 19px var(--fine-line),
+    inset 0 0 0 24px rgb(255 240 216 / 16%),
+    inset 0 0 0 25px var(--fine-line);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.design-preview .about h2::after {
+  content: '';
+  display: block;
+  width: min(72%, 12rem);
+  height: 8px;
+  margin-top: 18px;
+  background:
+    radial-gradient(circle at 4px center, var(--gold) 3px, transparent 4px),
+    linear-gradient(90deg, var(--gold-line), transparent) center / 100% 1px no-repeat;
+}
+
+.design-preview .service-section {
+  background:
+    radial-gradient(ellipse at 0% 100%, rgb(176 138 96 / 26%), transparent 52%),
+    linear-gradient(115deg, #e9dac5, #f1e5d4);
+}
+
+.design-preview .service-section .split {
+  align-items: center;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.5fr);
+}
+
+.design-preview .service-section h2 {
+  font-size: clamp(4.125rem, 8vw, 8rem);
+  font-weight: 650;
+  line-height: 1;
+}
+
+.design-preview .service-section h2 + p {
+  margin-top: 23px;
+  width: fit-content;
+  padding-top: 10px;
+  border-top: 1px solid var(--fine-line);
+  font-weight: 650;
+}
+
+.design-preview .service-section dl {
+  padding: 0 clamp(14px, 2vw, 32px);
+  border: 1px solid var(--fine-line);
+  border-radius: 18px;
+  background: rgb(255 250 240 / 40%);
+}
+
+.design-preview .service-section .row:first-child {border-top: 0}
+.design-preview .service-section .row:last-child {border-bottom: 0}
+
+.design-preview #works h2 {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 44px);
+}
+
+.design-preview #works h2::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold-line), transparent);
+}
+
+.design-preview .work-card {
+  background: radial-gradient(ellipse at top left, rgb(176 138 96 / 19%), rgb(255 245 230 / 3%) 75%);
+}
+
+@media (max-width: 680px) {
+  .design-preview .poster {
+    background:
+      radial-gradient(ellipse at 62% 51%, rgb(255 244 225 / 74%), transparent 58%),
+      linear-gradient(155deg, #ead9c4, #dcc3a7);
+  }
+
+  .design-preview .poster::after {top: 55%; right: -23%; width: 102%}
+  .design-preview .cover-actions {background: linear-gradient(0deg, #ddc5aa 88%, transparent)}
+  .design-preview .service-section .split {grid-template-columns: minmax(0, 1fr)}
+  .design-preview .service-section h2 + p {margin-top: 16px}
+}
+
+.design-bold .poster {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(12.5% - 1px), rgb(112 77 47 / 9%) calc(12.5% - 1px) 12.5%),
+    radial-gradient(ellipse at var(--poster-light, 76% 40%), #faeedb, transparent 49%),
+    linear-gradient(125deg, #ead9c1, #d9bd9b 76%, #af8966);
+}
+
+.design-bold .poster::after {
+  border-color: rgb(112 77 47 / 40%);
+  box-shadow:
+    0 0 0 16px rgb(158 113 73 / 15%),
+    0 0 0 17px rgb(112 77 47 / 32%),
+    0 0 0 33px rgb(255 244 224 / 16%),
+    0 0 0 34px rgb(112 77 47 / 24%),
+    inset 0 0 0 40px rgb(255 242 222 / 22%),
+    inset 0 0 0 41px rgb(112 77 47 / 35%);
+}
+
+@media (min-width: 681px) {
+  .design-bold .portrait {
+    top: 12.5%;
+    bottom: auto;
+    left: 72.5%;
+    right: auto;
+    width: min(63%, clamp(594px, 50.6vw, 842px));
+    height: auto;
+    translate: -50% 0;
+  }
+
+  .design-bold .portrait picture, .design-bold .portrait img {height: auto}
+}
+
+.design-bold .service-section {
+  background:
+    radial-gradient(ellipse at 0% 95%, #caaa87, transparent 59%),
+    linear-gradient(110deg, #e9dac5, #f6ecdd);
+}
+
+.design-bold .service-section h2 {
+  font-size: clamp(4.75rem, 10vw, 9.5rem);
+}
+
+.design-bold .service-section h2 + p {
+  min-width: min(100%, 14rem);
+  border-color: rgb(112 77 47 / 50%);
+}
+
+.design-bold .service-section dl {
+  background: rgb(255 250 241 / 66%);
+  box-shadow: 0 16px 36px -26px rgb(88 53 24 / 42%);
+}
+
+.design-bold .work-card {
+  background:
+    radial-gradient(circle at 100% 0, transparent 0 68px, rgb(176 138 96 / 23%) 69px 70px,
+      transparent 71px 97px, rgb(176 138 96 / 18%) 98px 99px, transparent 100px),
+    linear-gradient(135deg, #3b2f25, #27211d 66%);
+}
+
+.design-bold #contacts {
+  --contact-arc: rgb(215 177 131 / 30%);
+  background:
+    radial-gradient(circle at var(--contact-rings, 5% 91%), transparent 0 126px,
+      var(--contact-arc) 127px 128px, transparent 129px 166px,
+      var(--contact-arc) 167px 168px, transparent 169px 206px,
+      var(--contact-arc) 207px 208px, transparent 209px),
+    radial-gradient(ellipse at 0 85%, #594130, transparent 62%),
+    linear-gradient(120deg, #32261f, #231c18);
+}
+
+.design-bold #contacts .split {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  align-items: center;
+}
+
+.design-bold #contacts h2 {
+  font-size: clamp(3.25rem, 6.6vw, 7rem);
+  line-height: 1.04;
+  font-weight: 650;
+}
+
+.design-bold #contacts h2 + p {
+  width: fit-content;
+  margin-top: 22px;
+  padding-top: 10px;
+  border-top: 1px solid var(--gold-line);
+}
+
+.design-bold .contact-details {
+  width: fit-content;
+  max-width: 100%;
+  padding: clamp(16px, 2vw, 26px);
+  border: 1px solid rgb(233 218 197 / 26%);
+  border-radius: 18px;
+  background: rgb(17 16 14 / 26%);
+}
+
+.design-bold .contact-details .chats > * {padding-inline: 20px}
+.design-bold .contact-details .notice:empty {margin: 0; min-height: 0}
+
+@media (max-width: 680px) {
+  .design-bold .poster {--poster-light: 66% 48%}
+  .design-bold #contacts {--contact-rings: 103% 2%}
+  .design-bold #contacts .split {grid-template-columns: minmax(0, 1fr)}
+  .design-bold #contacts h2 + p {margin-top: 16px}
+}
+
+@media (max-width: 350px) {
+  .design-preview .header .brand strong {font-size: 25px}
+  .design-preview .header .brand span {font-size: 9px}
+  .design-preview .header .booking {padding-inline: 8px}
+  .design-preview .header .booking, .design-preview .menu {font-size: 13px}
+}
+
+.about {align-items: center}
+.about-heading img {
+  display: block;
+  width: min(100%, 24rem);
+  height: clamp(100px, 12vw, 185px);
+  object-fit: cover;
+  object-position: center 55%;
+  margin-top: 20px;
+  border: 1px solid var(--gold-line);
+  border-radius: 2px 60px 2px 2px;
+}
+.about p {max-width: 35ch; text-wrap: pretty}
+
+.design-preview .service-section dl {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+.service-section .row {gap: 12px; border: 0; padding-block: clamp(12px, 1.3vw, 22px)}
+.service-section .row::after {
+  content: '';
+  flex: 1;
+  min-width: 8px;
+  border-bottom: 1px dotted #826546;
+}
+.service-section dt {font-weight: 650; letter-spacing: -.025em}
+.service-section dd {
+  order: 1;
+  white-space: nowrap;
+  font: 500 clamp(20px, 2vw, 30px)/1.1 'Oswald Variable', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.service-section, .faq-section {
+  border-block: 1px solid var(--gold-line);
+  box-shadow: inset 0 6px 0 -5px #fff5e177, inset 0 -6px 0 -5px #fff5e177;
+}
+.cover-actions .hero-booking {
+  min-height: 52px;
+  padding-inline: clamp(32px, 3vw, 44px);
+  font-size: 1.0625rem;
+}
+
+@media (max-width: 680px) {
+  .about-heading {display: flex; align-items: center; justify-content: space-between; gap: 16px}
+  .about-heading img {width: 44%; height: 100px; margin: 0; border-top-right-radius: 38px}
+}

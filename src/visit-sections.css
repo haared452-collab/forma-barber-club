@@ -1,0 +1,43 @@
+.visit-steps {
+  padding: clamp(28px, 4.5vw, 72px);
+  margin-bottom: clamp(44px, 6vw, 92px);
+  border: 1px solid var(--gold-line);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 94% -30px, transparent 99px, #c7a47745 100px, transparent 101px 122px, #c7a47738 123px, transparent 124px),
+    linear-gradient(130deg, #403127, #27211d 62%);
+}
+.visit-steps ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 64px);
+  margin: 32px 0 0;
+  padding: 0;
+}
+
+.visit-steps li {
+  position: relative;
+  list-style-type: decimal-leading-zero;
+  list-style-position: inside;
+  padding-top: 14px;
+  border-top: 1px solid var(--gold-line);
+}
+.visit-steps li::marker {color: #cfaf86; font: 550 1.5rem 'Oswald Variable', sans-serif}
+.visit-steps li::before {
+  content: '';
+  position: absolute;
+  inset: -3px auto auto 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #c7a477;
+}
+.visit-steps h3 {margin: 0 0 8px; font-size: clamp(1.125rem, 2vw, 1.5rem)}
+.visit-steps p {line-height: 1.6}
+.visit-steps p {color: #d9c9b5}
+.visit-steps a {text-decoration: underline; text-underline-offset: 3px}
+
+@media (max-width: 680px) {
+  .visit-steps {padding: 26px 20px}
+  .visit-steps ol {grid-template-columns: minmax(0, 1fr); margin-top: 24px}
+}
